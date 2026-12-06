@@ -28,8 +28,10 @@
 #define MAIN_DRIVER_4_DIR_PIN 2
 #define CLAMP_DRIVER_STEP_PIN 13
 #define CLAMP_DRIVER_DIR_PIN 12
-
-#define VITESSE_MAX_VIS 50.0 //150.0 // 140
+// V=60 micro_step=4 ok
+// V=70 micro_step=4 ok
+// V=75 micro_step=4 non
+#define VITESSE_MAX_VIS 70.0 // 50.0 //150.0 // 140
 
 MyStepper stepper_1;
 MyStepper stepper_2;
