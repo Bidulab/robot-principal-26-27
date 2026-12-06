@@ -90,6 +90,16 @@ Dans le robot :
 - débrancher le HC-12
 - mettre les connection utiliser par le HC-12 sur le port USB.
 
+## Branchement de la batterie
+
+Le robot utilise des piles Li ion. Elle sont regrouper en 2 packs de 3. Chaque pack fournit 12V. Le branchement avec le robot permet d'avoir 12V (pour l'arduino) et 24V (pour les moteur).
+
+**Shéma du branchement :**
+
+![shéma du branchement](./readme/shéma_branchement.jpg)
+
+> Attention de ne pas faire de court circuit.
+
 # Programme Robot
 
 ## Description
