@@ -28,6 +28,10 @@
 #define MAIN_DRIVER_4_DIR_PIN 2
 #define CLAMP_DRIVER_STEP_PIN 13
 #define CLAMP_DRIVER_DIR_PIN 12
+// V=60 micro_step=4 ok
+// V=70 micro_step=4 ok
+// V=75 micro_step=4 non
+#define VITESSE_MAX_VIS 70.0 // 50.0 //150.0 // 140
 
 MyStepper stepper_1;
 MyStepper stepper_2;
@@ -192,9 +196,9 @@ void loop() {
     }
 
     if (myRemote->Button1){
-      updateMotorSpeed(&moteurClamp, 200, clamp_driver);
+      updateMotorSpeed(&moteurClamp, VITESSE_MAX_VIS, clamp_driver);
     } else if (myRemote->Button2){
-      updateMotorSpeed(&moteurClamp, -200, clamp_driver);
+      updateMotorSpeed(&moteurClamp, -VITESSE_MAX_VIS, clamp_driver);
     } else {
       updateMotorSpeed(&moteurClamp, 0.0, clamp_driver);
     }
@@ -259,9 +263,8 @@ void config_2209(TMC2209& stepper_driver){
   stepper_driver.useExternalSenseResistors();
 
   stepper_driver.enableCoolStep();
-  stepper_driver.setMicrostepsPerStepPowerOfTwo(6);
-  delay(10);
+  stepper_driver.setMicrostepsPerStepPowerOfTwo(4);
+  delay(20);
 
-  delay(10);
   stepper_driver.enable();
 }
