@@ -264,8 +264,7 @@ void config_2209(TMC2209& stepper_driver){
 
   stepper_driver.enableCoolStep();
   stepper_driver.setMicrostepsPerStepPowerOfTwo(4);
-  delay(10);
+  delay(20);
 
-  delay(10);
   stepper_driver.enable();
 }
