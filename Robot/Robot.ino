@@ -34,8 +34,7 @@
 #define VITESSE_MAX_VIS 70.0 // 50.0 //150.0 // 140
 
 // ----- Tir des balles:
-// METTRES LES BON NUMéRO DE PIN
-#define ENA_VITESSE_PIN 10  // PWM - vitesse
+#define ENA_VITESSE_PIN 10  // PWM - vitesse - non utiliser actuellement
 #define IN1_BALLES 9       // dans un sense
 #define IN2_BALLES 8       // dans l'autre sense
 
