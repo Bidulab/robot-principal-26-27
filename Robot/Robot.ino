@@ -33,6 +33,13 @@
 // V=75 micro_step=4 non
 #define VITESSE_MAX_VIS 70.0 // 50.0 //150.0 // 140
 
+// ----- Tir des balles:
+#define ENA_VITESSE_PIN 10  // PWM - vitesse - non utiliser actuellement
+#define IN1_BALLES 9       // dans un sense
+#define IN2_BALLES 8       // dans l'autre sense
+
+// -----
+
 MyStepper stepper_1;
 MyStepper stepper_2;
 MyStepper stepper_3;
@@ -116,6 +123,10 @@ void setup() {
 
   Timer3.initialize(2000);
   Timer3.attachInterrupt(stepper_it);
+
+  //pinMode(ENA_VITESSE_PIN, OUTPUT);
+  pinMode(IN1_BALLES, OUTPUT);
+  pinMode(IN2_BALLES, OUTPUT);
 }
 
 void loop() {
@@ -208,10 +219,16 @@ void loop() {
     btt3_pressed = myRemote->Button3;
     btt4_pressed = myRemote->Button4;
 
-
-
-    if (myRemote->Encoder_SW && !encoder_sw_pressed) {  //Rising edge
-      ouvrir_pinces();
+    // tir des balles (appuiller pour allumer le moteur)
+    if (myRemote->Encoder_SW){// && !encoder_sw_pressed) {  //Rising edge
+      digitalWrite(IN1_BALLES, HIGH);
+      digitalWrite(IN2_BALLES, LOW);
+      //analogWrite(ENA_VITESSE_PIN, 128); // vitesse moyenne. a voir d'utiliser l'encodeur rotatif pour régler la vitesse lors du tirs ?
+    }
+    else {
+      //analogWrite(ENA_VITESSE_PIN, 0);
+      digitalWrite(IN1_BALLES, LOW);
+      digitalWrite(IN2_BALLES, LOW);
     }
     encoder_sw_pressed = myRemote->Encoder_SW;
 
