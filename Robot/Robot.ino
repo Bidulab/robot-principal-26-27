@@ -197,11 +197,11 @@ void loop() {
       servo3_closed = !servo3_closed;
     }
     if (myRemote->Button3 && !btt3_pressed) {  //Rising edge
-      if (servo4_closed) {
-                    // utilisation selon le nouveau réglement
+      if (servo4_closed) {  // attention: servo4_closed mais c'est le servo 3 utiliser
+        ouvrir_pinces();            // utilisation selon le nouveau réglement
       }
       else {
-                  // utilisation selon le nouveau réglement
+        fermer_pinces();          // utilisation selon le nouveau réglement
       }
       servo4_closed = !servo4_closed;
     }
@@ -236,24 +236,24 @@ void loop() {
   }
 }
 void ouvrir_pinces() {
-  //servo1.write(angle_open_1);
-  //servo2.write(angle_closed_2);
-  //servo3.write(angle_open_3);
-  //servo4.write(angle_closed_4);
-  servo1_closed = false;
+  servo1.write(40);
+  servo2.write(40);
+  servo3.write(40);
+  servo4.write(40);
+  /*servo1_closed = false;
   servo2_closed = false;
   servo3_closed = false;
-  servo4_closed = false;
+  servo4_closed = false;*/
 }
 void fermer_pinces() {
-  //servo1.write(angle_closed_1);
-  //servo2.write(angle_open_2);
-  //servo3.write(angle_closed_3);
-  //servo4.write(angle_open_4);
-  servo1_closed = true;
+  servo1.write(180);
+  servo2.write(180);
+  servo3.write(180);
+  servo4.write(180);
+  /*servo1_closed = true;
   servo2_closed = true;
   servo3_closed = true;
-  servo4_closed = true;
+  servo4_closed = true;*/
 }
 
 
