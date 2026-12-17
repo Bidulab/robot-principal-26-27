@@ -38,6 +38,10 @@
 #define IN1_BALLES 9       // dans un sense
 #define IN2_BALLES 8       // dans l'autre sense
 
+// ----- verrin éléctrique:   METTRE LES BONNES PIN:
+#define IN1_VERRIN 22
+#define IN2_VERRIN 23
+
 // -----
 
 MyStepper stepper_1;
@@ -187,23 +191,35 @@ void loop() {
     stepper_3.spin(moteur3_target * 8.0);
     stepper_4.spin(moteur4_target * 8.0);
 
-    if (myRemote->Button4 && !btt4_pressed) {  //Rising edge
-      if (servo3_closed) {
+    if (myRemote->Button4) {// && !btt4_pressed) {
+      /*if (servo3_closed) {
                   // utilisation selon le nouveau réglement
       }
       else {
                   // utilisation selon le nouveau réglement
-      }
+      }*/
+      digitalWrite(IN1_VERRIN, HIGH);
+      digitalWrite(IN2_VERRIN, LOW);
+
       servo3_closed = !servo3_closed;
     }
-    if (myRemote->Button3 && !btt3_pressed) {  //Rising edge
-      if (servo4_closed) {  // attention: servo4_closed mais c'est le servo 3 utiliser
+    else if (myRemote->Button3){// && !btt3_pressed) {
+      /*if (servo4_closed) {  // attention: servo4_closed mais c'est le servo 3 utiliser
         ouvrir_pinces();            // utilisation selon le nouveau réglement
       }
       else {
         fermer_pinces();          // utilisation selon le nouveau réglement
-      }
+      }*/
+
+      digitalWrite(IN1_VERRIN, LOW);
+      digitalWrite(IN2_VERRIN, HIGH);
+
       servo4_closed = !servo4_closed;
+    }
+    else {    // arrêt du verrin
+      digitalWrite(IN1_VERRIN, LOW);
+      digitalWrite(IN2_VERRIN, LOW);
+
     }
 
     if (myRemote->Button1){
