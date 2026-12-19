@@ -133,6 +133,8 @@ void setup() {
   pinMode(IN2_BALLES, OUTPUT);
 }
 
+int conteur_tir_ball = 0;    // pour le tir des balles, pour tirer pendent quelque secondes. quand = 0, pas de tir, sinon, tir et décrémenter le conteur
+
 void loop() {
 
 
@@ -225,15 +227,21 @@ void loop() {
 
     // tir des balles (appuiller pour allumer le moteur)
     if (myRemote->Encoder_SW){// && !encoder_sw_pressed) {  //Rising edge
+      conteur_tir_ball = 35;
+    }
+
+    if (conteur_tir_ball > 0) {
+      //analogWrite(ENA_VITESSE_PIN, 128); // vitesse moyenne. a voir d'utiliser l'encodeur rotatif pour régler la vitesse lors du tirs ?
       digitalWrite(IN1_BALLES, HIGH);
       digitalWrite(IN2_BALLES, LOW);
-      //analogWrite(ENA_VITESSE_PIN, 128); // vitesse moyenne. a voir d'utiliser l'encodeur rotatif pour régler la vitesse lors du tirs ?
+      conteur_tir_ball--;
     }
     else {
       //analogWrite(ENA_VITESSE_PIN, 0);
       digitalWrite(IN1_BALLES, LOW);
       digitalWrite(IN2_BALLES, LOW);
     }
+
     encoder_sw_pressed = myRemote->Encoder_SW;
 
     digitalWrite(LED, myRemote->Button1 || myRemote->Button2 || myRemote->Button3 || myRemote->Button4 || myRemote->Joystick1_SW || myRemote->Joystick2_SW);
