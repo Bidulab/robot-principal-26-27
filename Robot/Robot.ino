@@ -31,12 +31,16 @@
 // V=60 micro_step=4 ok
 // V=70 micro_step=4 ok
 // V=75 micro_step=4 non
-#define VITESSE_MAX_VIS 70.0 // 50.0 //150.0 // 140
+#define VITESSE_MAX_VIS 70.0
 
 // ----- Tir des balles:
 #define ENA_VITESSE_PIN 10  // PWM - vitesse - non utiliser actuellement
 #define IN1_BALLES 9       // dans un sense
 #define IN2_BALLES 8       // dans l'autre sense
+
+// ----- verrin éléctrique:   METTRE LES BONNES PIN:
+#define IN1_VERRIN 22
+#define IN2_VERRIN 23
 
 // -----
 
@@ -129,6 +133,8 @@ void setup() {
   pinMode(IN2_BALLES, OUTPUT);
 }
 
+int conteur_tir_ball = 0;    // pour le tir des balles, pour tirer pendent quelque secondes. quand = 0, pas de tir, sinon, tir et décrémenter le conteur
+
 void loop() {
 
 
@@ -182,28 +188,38 @@ void loop() {
       }
     }
 
+    // faire le déplacement en diagonale pour récupérer les caisses
+    if (myRemote->Joystick1_SW) {
+      const float v = 100.0;  // vitesse de la diagonale
+
+      moteur1_target = -v;
+      moteur2_target = -v;
+      moteur3_target = v;
+      moteur4_target = v;
+    }
+
     stepper_1.spin(moteur1_target * 8.0);
     stepper_2.spin(moteur2_target * 8.0);
     stepper_3.spin(moteur3_target * 8.0);
     stepper_4.spin(moteur4_target * 8.0);
 
-    if (myRemote->Button4 && !btt4_pressed) {  //Rising edge
-      if (servo3_closed) {
-                  // utilisation selon le nouveau réglement
-      }
-      else {
-                  // utilisation selon le nouveau réglement
-      }
+    if (myRemote->Button4) {// && !btt4_pressed) {
+      digitalWrite(IN1_VERRIN, HIGH);
+      digitalWrite(IN2_VERRIN, LOW);
+
       servo3_closed = !servo3_closed;
     }
-    if (myRemote->Button3 && !btt3_pressed) {  //Rising edge
-      if (servo4_closed) {  // attention: servo4_closed mais c'est le servo 3 utiliser
-        ouvrir_pinces();            // utilisation selon le nouveau réglement
-      }
-      else {
-        fermer_pinces();          // utilisation selon le nouveau réglement
-      }
+    else if (myRemote->Button3){// && !btt3_pressed) {
+
+      digitalWrite(IN1_VERRIN, LOW);
+      digitalWrite(IN2_VERRIN, HIGH);
+
       servo4_closed = !servo4_closed;
+    }
+    else {    // arrêt du verrin
+      digitalWrite(IN1_VERRIN, LOW);
+      digitalWrite(IN2_VERRIN, LOW);
+
     }
 
     if (myRemote->Button1){
@@ -220,16 +236,27 @@ void loop() {
     btt4_pressed = myRemote->Button4;
 
     // tir des balles (appuiller pour allumer le moteur)
-    if (myRemote->Encoder_SW){// && !encoder_sw_pressed) {  //Rising edge
+    if (myRemote->Encoder_SW && !encoder_sw_pressed) {
+      if (conteur_tir_ball > 0) {        // le tir des balles est déjà en cours
+        conteur_tir_ball = 0;       // annuler le tir des balles
+      }
+      else {
+        conteur_tir_ball = 35;      // faire le tir des balles
+      }
+    }
+
+    if (conteur_tir_ball > 0) {
+      //analogWrite(ENA_VITESSE_PIN, 128); // vitesse moyenne. a voir d'utiliser l'encodeur rotatif pour régler la vitesse lors du tirs ?
       digitalWrite(IN1_BALLES, HIGH);
       digitalWrite(IN2_BALLES, LOW);
-      //analogWrite(ENA_VITESSE_PIN, 128); // vitesse moyenne. a voir d'utiliser l'encodeur rotatif pour régler la vitesse lors du tirs ?
+      conteur_tir_ball--;
     }
     else {
       //analogWrite(ENA_VITESSE_PIN, 0);
       digitalWrite(IN1_BALLES, LOW);
       digitalWrite(IN2_BALLES, LOW);
     }
+
     encoder_sw_pressed = myRemote->Encoder_SW;
 
     digitalWrite(LED, myRemote->Button1 || myRemote->Button2 || myRemote->Button3 || myRemote->Button4 || myRemote->Joystick1_SW || myRemote->Joystick2_SW);
