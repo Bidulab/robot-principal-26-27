@@ -188,6 +188,16 @@ void loop() {
       }
     }
 
+    // faire le déplacement en diagonale pour récupérer les caisses
+    if (myRemote->Joystick1_SW) {
+      const float v = 100.0;  // vitesse de la diagonale
+
+      moteur1_target = -v;
+      moteur2_target = -v;
+      moteur3_target = v;
+      moteur4_target = v;
+    }
+
     stepper_1.spin(moteur1_target * 8.0);
     stepper_2.spin(moteur2_target * 8.0);
     stepper_3.spin(moteur3_target * 8.0);
@@ -228,7 +238,7 @@ void loop() {
     // tir des balles (appuiller pour allumer le moteur)
     if (myRemote->Encoder_SW && !encoder_sw_pressed) {
       if (conteur_tir_ball > 0) {        // le tir des balles est déjà en cours
-        conteur_tir_ball = 0;       // annuler le tir des balles 
+        conteur_tir_ball = 0;       // annuler le tir des balles
       }
       else {
         conteur_tir_ball = 35;      // faire le tir des balles
