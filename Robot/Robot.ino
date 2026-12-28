@@ -226,8 +226,13 @@ void loop() {
     btt4_pressed = myRemote->Button4;
 
     // tir des balles (appuiller pour allumer le moteur)
-    if (myRemote->Encoder_SW){// && !encoder_sw_pressed) {  //Rising edge
-      conteur_tir_ball = 35;
+    if (myRemote->Encoder_SW && !encoder_sw_pressed) {
+      if (conteur_tir_ball > 0) {        // le tir des balles est déjà en cours
+        conteur_tir_ball = 0;       // annuler le tir des balles 
+      }
+      else {
+        conteur_tir_ball = 35;      // faire le tir des balles
+      }
     }
 
     if (conteur_tir_ball > 0) {
