@@ -135,10 +135,14 @@ void setup() {
 
 int conteur_tir_ball = 0;    // pour le tir des balles, pour tirer pendent quelque secondes. quand = 0, pas de tir, sinon, tir et décrémenter le conteur
 
+const int temps_timeout = 30000;
+int telecomande_timeout = temps_timeout;  // pour savoir quand la télécomande est déconnecter
+
 void loop() {
 
 
   if (myRemote->updateValues()) {
+    telecomande_timeout = temps_timeout;
 
     float xVal = (float)myRemote->Joystick1_X;
     float yVal = (float)myRemote->Joystick1_Y;
@@ -197,6 +201,14 @@ void loop() {
       moteur3_target = v;
       moteur4_target = v;
     }
+    else if (myRemote->Joystick2_SW) { // déplacement pour prendre le Graal
+      const float v = 100.0;  // vitesse de la diagonale
+
+      moteur1_target = v;
+      moteur2_target = -v;
+      moteur3_target = v;
+      moteur4_target = -v;
+    }
 
     stepper_1.spin(moteur1_target * 8.0);
     stepper_2.spin(moteur2_target * 8.0);
@@ -246,7 +258,7 @@ void loop() {
     }
 
     if (conteur_tir_ball > 0) {
-      //analogWrite(ENA_VITESSE_PIN, 128); // vitesse moyenne. a voir d'utiliser l'encodeur rotatif pour régler la vitesse lors du tirs ?
+      //analogWrite(ENA_VITESSE_PIN, 128);
       digitalWrite(IN1_BALLES, HIGH);
       digitalWrite(IN2_BALLES, LOW);
       conteur_tir_ball--;
@@ -260,6 +272,16 @@ void loop() {
     encoder_sw_pressed = myRemote->Encoder_SW;
 
     digitalWrite(LED, myRemote->Button1 || myRemote->Button2 || myRemote->Button3 || myRemote->Button4 || myRemote->Joystick1_SW || myRemote->Joystick2_SW);
+  } else {
+    telecomande_timeout--;
+  }
+
+  if (telecomande_timeout < 0) { // timeout
+    stepper_1.spin(0.0);
+    stepper_2.spin(0.0);
+    stepper_3.spin(0.0);
+    stepper_4.spin(0.0);
+    telecomande_timeout = -1;
   }
 }
 void ouvrir_pinces() {
