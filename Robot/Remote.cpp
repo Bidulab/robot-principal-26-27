@@ -29,7 +29,7 @@ bool Remote::updateValues() {
     lastSentTime = millis();
   }
 
-  if (HC12.available() < 13) {
+  if (HC12.available() < MESSAGE_LENGTH) {
     if (millis() - lastSentTime > 500){
       waiting = false;
       i = 0;
@@ -39,7 +39,7 @@ bool Remote::updateValues() {
   waiting = false;
 
   // read the incoming bytes
-  HC12.readBytes(Mymessage, 13);
+  HC12.readBytes(Mymessage, MESSAGE_LENGTH);
 
 
   Joystick1_X = Mymessage[1];

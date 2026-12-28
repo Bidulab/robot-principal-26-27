@@ -7,6 +7,8 @@
 
 #include "Arduino.h"
 
+#define MESSAGE_LENGTH 13
+
 class Remote {
 public:
   //*** SENSOR VALUES VARIABLES ***
@@ -33,7 +35,7 @@ public:
   bool updateValues();
 
 private:
-  unsigned char Mymessage[13];  //Initialized variable to store recieved data
+  unsigned char Mymessage[MESSAGE_LENGTH];  //Initialized variable to store recieved data
 };
 #endif  //REMOTE
         /** @}*/
