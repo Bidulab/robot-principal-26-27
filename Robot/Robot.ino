@@ -241,7 +241,7 @@ void loop() {
 
     }
 
-    if (myRemote->Button1 && !btt1_pressed) {
+    if (myRemote->Button2 && !btt2_pressed) {
       vitesse_vis = -VITESSE_MAX_VIS;
       vers_le_haut = true;
       //updateMotorSpeed(&moteurClamp, VITESSE_MAX_VIS, clamp_driver);
@@ -251,7 +251,7 @@ void loop() {
       vers_le_haut = false;
     }
 
-    if (myRemote->Button2){// && !btt2_pressed) {
+    if (myRemote->Button1){// && !btt1_pressed) {
       //updateMotorSpeed(&moteurClamp, -VITESSE_MAX_VIS, clamp_driver);
       vitesse_vis = VITESSE_MAX_VIS;
       vers_le_haut = false;
