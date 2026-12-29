@@ -42,6 +42,8 @@
 #define IN1_VERRIN 22
 #define IN2_VERRIN 23
 
+#define CAPTEUR_FIN_COURSE 25
+
 // -----
 
 MyStepper stepper_1;
@@ -131,12 +133,17 @@ void setup() {
   //pinMode(ENA_VITESSE_PIN, OUTPUT);
   pinMode(IN1_BALLES, OUTPUT);
   pinMode(IN2_BALLES, OUTPUT);
+
+  pinMode(CAPTEUR_FIN_COURSE, INPUT_PULLUP);
 }
 
 int conteur_tir_ball = 0;    // pour le tir des balles, pour tirer pendent quelque secondes. quand = 0, pas de tir, sinon, tir et décrémenter le conteur
 
 const int temps_timeout = 30000;
 int telecomande_timeout = temps_timeout;  // pour savoir quand la télécomande est déconnecter
+
+int vitesse_vis = 0;
+bool vers_le_haut = false;   // si la visse sans fin monte
 
 void loop() {
 
@@ -234,13 +241,26 @@ void loop() {
 
     }
 
-    if (myRemote->Button1){
-      updateMotorSpeed(&moteurClamp, VITESSE_MAX_VIS, clamp_driver);
-    } else if (myRemote->Button2){
-      updateMotorSpeed(&moteurClamp, -VITESSE_MAX_VIS, clamp_driver);
-    } else {
-      updateMotorSpeed(&moteurClamp, 0.0, clamp_driver);
+    if (myRemote->Button1 && !btt1_pressed) {
+      vitesse_vis = -VITESSE_MAX_VIS;
+      vers_le_haut = true;
+      //updateMotorSpeed(&moteurClamp, VITESSE_MAX_VIS, clamp_driver);
     }
+    if (!digitalRead(CAPTEUR_FIN_COURSE)) {
+      vitesse_vis = 0;
+      vers_le_haut = false;
+    }
+
+    if (myRemote->Button2){// && !btt2_pressed) {
+      //updateMotorSpeed(&moteurClamp, -VITESSE_MAX_VIS, clamp_driver);
+      vitesse_vis = VITESSE_MAX_VIS;
+      vers_le_haut = false;
+
+    } else if (!vers_le_haut) {
+      vitesse_vis = 0;
+    }
+
+    updateMotorSpeed(&moteurClamp, vitesse_vis, clamp_driver);
 
     btt1_pressed = myRemote->Button1;
     btt2_pressed = myRemote->Button2;
